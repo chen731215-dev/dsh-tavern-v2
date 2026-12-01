@@ -97,13 +97,13 @@
     },
     {
       "file": "lib/client.manager.bundle.js",
-      "line": "sel.innerHTML = '<option value=\"\">选择一个历史对话…</option>' + data.sessions.map(function (s) {",
-      "lineNo": 2271,
+      "line": "sel.innerHTML = '<option value=\"\">选择一个历史对话…</option>' + rows.map(function (s) {",
+      "lineNo": 2274,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
       "parts": [
-        "data.sessions.map(function (s) { var d = s.createdAt ? new Date(s.createdAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '未知时间'; var label = s.title ? (s.title.length > 40 ? s.title.slice(0, 40) + '…' : s.title) : ('未命名会话 ' + s.id.slice(0, 8)); return '<option value=\"' + esc(s.id) + '\">' + esc(label) + ' — ' + esc(d) + (s.origin === 'subagent' ? ' (子代理)' : '') + '</option>'; }).join('')"
+        "rows.map(function (s) { var d = s.createdAt ? new Date(s.createdAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '未知时间'; var label = s.title ? (s.title.length > 40 ? s.title.slice(0, 40) + '…' : s.title) : ('未命名会话 ' + s.id.slice(0, 8)); return '<option value=\"' + esc(s.id) + '\">' + esc(label) + ' — ' + esc(d) + (s.origin === 'subagent' ? ' (子代理)' : '') + '</option>'; }).join('')"
       ],
       "kind": "param-by-callers",
       "why": "历史对话选择器：id/label/日期串均已 esc，origin 为枚举比较",
@@ -116,7 +116,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "tags.innerHTML = bannedWords.slice(0, 20).map(function(w) {",
-      "lineNo": 2536,
+      "lineNo": 2539,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -133,7 +133,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "box.innerHTML = h;",
-      "lineNo": 2661,
+      "lineNo": 2664,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -151,7 +151,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "box.innerHTML = h;",
-      "lineNo": 2701,
+      "lineNo": 2704,
       "occ": 2,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -169,7 +169,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "list.innerHTML = html;",
-      "lineNo": 2774,
+      "lineNo": 2777,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -185,7 +185,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "detailPanel.innerHTML = html;",
-      "lineNo": 3231,
+      "lineNo": 3234,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -202,7 +202,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "tooltip.innerHTML = tooltipHtml;",
-      "lineNo": 3367,
+      "lineNo": 3370,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -219,7 +219,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "detailPanel.innerHTML = html;",
-      "lineNo": 3412,
+      "lineNo": 3415,
       "occ": 2,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -236,7 +236,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "tooltip.innerHTML = html;",
-      "lineNo": 3763,
+      "lineNo": 3766,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -253,7 +253,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "info.innerHTML = '<span><strong style=\"color:var(--dsw-alias-brand-primary,#ffb464)\">' + nodes.length + '</strong> 个角色，<strong style=\"color:var(--dsw-alias-brand-primary,#78a0ff)\">' + edges.length + '</strong> 条关系</span><span style=\"font-size:12px\">悬停看完整关系 · 标签显示' + (labelLen || 15) + '字</span>';",
-      "lineNo": 3860,
+      "lineNo": 3863,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -269,7 +269,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "presetStatus.innerHTML = html;",
-      "lineNo": 4450,
+      "lineNo": 4453,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -288,7 +288,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "elNextSel.innerHTML = html;",
-      "lineNo": 5332,
+      "lineNo": 5335,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -304,7 +304,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "statusEl.innerHTML = msg;",
-      "lineNo": 5819,
+      "lineNo": 5822,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -322,7 +322,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "listEl.innerHTML = html;",
-      "lineNo": 5963,
+      "lineNo": 5966,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -339,7 +339,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "if (iframe) iframe.srcdoc = sb.html;",
-      "lineNo": 7622,
+      "lineNo": 7625,
       "occ": 1,
       "sink": "srcdoc",
       "sinkKind": "sandboxed-doc",
@@ -355,7 +355,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "contentEl.innerHTML = html;",
-      "lineNo": 7736,
+      "lineNo": 7739,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -371,7 +371,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "frame.srcdoc = hudBootstrap(html, uid);",
-      "lineNo": 8546,
+      "lineNo": 8714,
       "occ": 1,
       "sink": "srcdoc",
       "sinkKind": "sandboxed-doc",
@@ -387,7 +387,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "frame.srcdoc = html;",
-      "lineNo": 9192,
+      "lineNo": 9421,
       "occ": 1,
       "sink": "srcdoc",
       "sinkKind": "sandboxed-doc",
@@ -403,7 +403,7 @@
     {
       "file": "lib/client.manager.bundle.js",
       "line": "item.innerHTML = '<span style=\"width:12px;flex:0 0 auto;text-align:center;\">' + (isActive ? '✓' : '') + '</span><span style=\"flex:1;margin:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.3\"><span style=\"max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">' + escapeHtml(p.name) + '</span><span style=\"font-size:9px;color:var(--dsw-alias-label-tertiary,#888);font-weight:400;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">' + pMeta2 + '</span></span><span style=\"font-size:10px;color:var(--dsw-alias-label-tertiary,#888);flex:0 0 auto;\">' + (p.cardChars ? (p.cardChars + '字') : '') + '</span>';",
-      "lineNo": 10293,
+      "lineNo": 10522,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",
@@ -421,7 +421,7 @@
     {
       "file": "lib/server/routes.js",
       "line": "document.getElementById(\"ps-body\").innerHTML=h",
-      "lineNo": 1888,
+      "lineNo": 1891,
       "occ": 1,
       "sink": "innerHTML",
       "sinkKind": "html-assign",

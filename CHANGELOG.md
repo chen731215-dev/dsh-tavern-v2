@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.8.4 — 记忆总结传输修复（#21）+ 会话列表兼容 DSH 0.2.2-rc.5
+
+### 🐛 `callLLM` 补齐 HTTP/HTTPS 显式导入（#21）
+
+`lib/server/summary.js` 在 ESM 中直接使用 `http` / `https`，但文件头部没有导入这两个
+Node 模块。调用记忆总结时会在选择传输协议前抛 `ReferenceError`，接口返回 500。
+现在显式导入 `node:http` 与 `node:https`；HTTP 和 HTTPS 两种地址共用这次修复。
+
+### 🐛 会话下拉整表「加载失败」：兼容 rc.5 的持久化快照
+
+DSH 0.2.2-rc.5 起 `sessionPersistence.list()` 返回的是
+`{ header, revision, eventCount, … }` 快照，不再是扁平的会话头。原代码按 `h.id` 取值，
+拿到的全是 `undefined`：面板渲染 `s.id.slice(0, 8)` 直接抛
+`Cannot read properties of undefined (reading 'slice')`，整张会话列表退化成
+「加载失败」——一条坏条目连好条目一起吞掉。
+
+- 新增 `lib/server/session-list.js#sessionEntries()`：两种形状都归一化，缺 `id` 的条目丢弃。
+- `lib/server/routes.js` 的 `/api/tavern/sessions` 改走归一化。
+- 客户端 `loadSessionList()` 再兜一层：过滤无 `id` 条目，坏条目不再拖垮整表。
+
+### 🧪 验证
+
+- 新增 `tests/summary-transport.test.js`：检查两个传输模块的导入，并用本地真实 HTTP
+  请求验证 `callLLM` 的路径补全、请求体和响应解析；修复前两项均失败，修复后通过。
+- 新增 `tests/session-list-shape.test.js`：快照形状 / 旧扁平形状 / 缺 id 条目 / 非数组输入，
+  并钉住路由与客户端的兜底写法。
+- `npm run ci:local` 全通过（见下方真机冒烟记录）。
+- 真机冒烟（DSH 0.2.2-rc.5，2026-12-01）：`cordis-mount` 4 项全过；面板打开正常、0 运行期异常；
+  会话列表缺陷在真机复现后修复。真实模型调用：官方账号额度下 `deepseek-flash` 返回正常。
+
 ## 2.8.2 — HUD 沙盒两笔用户可见缺陷 + 依赖声明
 
 修两条 **2.8.0 引入、2.8.1 仍在**的 HUD 沙盒缺陷。两者相互独立，症状都出在
