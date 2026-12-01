@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.8.3 — 修复记忆总结模型调用（#21）
+
+### 🐛 `callLLM` 补齐 HTTP/HTTPS 显式导入（#21）
+
+`lib/server/summary.js` 在 ESM 中直接使用 `http` / `https`，但文件头部没有导入这两个
+Node 模块。调用记忆总结时会在选择传输协议前抛 `ReferenceError`，接口返回 500。
+现在显式导入 `node:http` 与 `node:https`；HTTP 和 HTTPS 两种地址共用这次修复。
+
+### 🧪 验证
+
+- 新增 `tests/summary-transport.test.js`：检查两个传输模块的导入，并用本地真实 HTTP
+  请求验证 `callLLM` 的路径补全、请求体和响应解析；修复前两项均失败，修复后通过。
+- `npm run ci:local` 全通过：60 个测试文件，721 项通过、0 失败、3 项按环境跳过；语法、\r\n  样式预算、客户端完整性、HTML 转义、golden 基准和仓库卫生检查均通过。\r\n- 未执行真实模型与 DSH 桌面重启冒烟；发布前仍须按 AGENTS.md §9.1 补齐。
+
 ## 2.8.2 — HUD 沙盒两笔用户可见缺陷 + 依赖声明
 
 修两条 **2.8.0 引入、2.8.1 仍在**的 HUD 沙盒缺陷。两者相互独立，症状都出在
